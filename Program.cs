@@ -21,7 +21,7 @@ try
     {
         builder.Services.AddApplicationInsightsTelemetry();
     }
-    var keyVaultUrl = builder.Configuration["KeyVault__Url"];
+    var keyVaultUrl = builder.Configuration["KeyVault:Uri"];
     if (!string.IsNullOrEmpty(keyVaultUrl))
     {
         builder.Configuration.AddAzureKeyVault(
