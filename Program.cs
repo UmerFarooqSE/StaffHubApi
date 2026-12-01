@@ -8,7 +8,19 @@ Log.Logger = new LoggerConfiguration()
 try
 {
     var builder = WebApplication.CreateBuilder(args);
-    builder.Services.AddApplicationInsightsTelemetry();
+    builder.Services.AddCors(options =>
+    {
+        options.AddPolicy("AllowReactApp", policy =>
+        {
+            policy.WithOrigins("http://localhost:5173")
+                .AllowAnyHeader()
+                .AllowAnyMethod();
+        });
+    });
+    if (!string.IsNullOrEmpty(builder.Configuration["APPLICATIONINSIGHTS_CONNECTION_STRING"]))
+    {
+        builder.Services.AddApplicationInsightsTelemetry();
+    }
     var keyVaultUrl = builder.Configuration["KeyVault__Url"];
     if (!string.IsNullOrEmpty(keyVaultUrl))
     {
@@ -100,6 +112,7 @@ try
             };
         });
     app.UseExceptionHandler();
+    app.UseCors("AllowReactApp");
     app.MapHealthChecks("/healthz", new Microsoft.AspNetCore.Diagnostics.HealthChecks.HealthCheckOptions
     {
         ResponseWriter = async (context, report) =>

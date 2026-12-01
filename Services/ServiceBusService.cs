@@ -10,7 +10,7 @@ public class ServiceBusService : IServiceBusService, IAsyncDisposable
     {
         _logger = logger;
         var connectionString = configuration["ServiceBus:ConnectionString"];
-        var queueName = configuration["ServiceBus__QueueName"] ?? "employee-created";
+        var queueName = configuration["ServiceBus:QueueName"] ?? "employee-created";
 
         _client = new ServiceBusClient(connectionString);
         _sender = _client.CreateSender(queueName);
